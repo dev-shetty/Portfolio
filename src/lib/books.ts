@@ -15,6 +15,8 @@ export const GENRES = [
   "Astronomy",
   "Science Fiction",
   "Political Satire",
+  "Thriller",
+  "Mystery",
 ] as const;
 
 export type Genre = (typeof GENRES)[number];
@@ -36,6 +38,8 @@ export const tagColors: Record<Genre, string> = {
   "Astronomy": "bg-blue-600/20 text-blue-300",
   "Science Fiction": "bg-emerald-500/20 text-emerald-300",
   "Political Satire": "bg-red-600/20 text-red-300",
+  "Thriller": "bg-rose-500/20 text-rose-300",
+  "Mystery": "bg-amber-500/20 text-amber-300",
 };
 
 export const tagSpineColors: Record<Genre, string> = {
@@ -55,6 +59,8 @@ export const tagSpineColors: Record<Genre, string> = {
   "Astronomy": "#2a3f6e",
   "Science Fiction": "#2a5e4a",
   "Political Satire": "#6e1515",
+  "Thriller": "#6e2a3f",
+  "Mystery": "#5e4520",
 };
 
 export interface Book {
@@ -72,7 +78,7 @@ export interface Book {
 }
 
 export const TOP_READS: Book["name"][] = [
-  "Thinking Fast and Slow",
+  "Thinking, Fast and Slow",
   "The Martian",
   "Investing 101",
   "The Power of Your Subconscious Mind",
@@ -81,7 +87,58 @@ export const TOP_READS: Book["name"][] = [
 ];
 
 export const books: Book[] = [
-
+  {
+    name: "Parashurama: The Axe of Rudra",
+    author: "Kevin Missal",
+    status: "reading",
+    tags: ["Mythological Fiction"],
+  },
+  {
+    name: "Brave New World",
+    author: "Aldous Huxley",
+    status: "completed",
+    tags: ["Dystopian", "Fiction"],
+    completedYear: 2026,
+    isRecommended: true,
+  },
+  {
+    name: "Recursion",
+    author: "Blake Crouch",
+    status: "completed",
+    tags: ["Science Fiction", "Thriller"],
+    completedYear: 2026,
+    isRecommended: true,
+  },
+  {
+    name: "Strange Buildings",
+    author: "Uketsu",
+    status: "completed",
+    tags: ["Mystery", "Thriller", "Fiction"],
+    completedYear: 2026,
+    isRecommended: true,
+  },
+  {
+    name: "The Silent Patient",
+    author: "Alex Michaelides",
+    status: "completed",
+    tags: ["Thriller", "Fiction"],
+    completedYear: 2026,
+    isRecommended: true,
+  },
+  {
+    name: "And Then There Were None",
+    author: "Agatha Christie",
+    status: "completed",
+    tags: ["Mystery", "Fiction"],
+    completedYear: 2026,
+  },
+  {
+    name: "The Art of Spending Money",
+    author: "Morgan Housel",
+    status: "completed",
+    tags: ["Finance", "Self-help"],
+    completedYear: 2026,
+  },
   {
     name: "Animal Farm",
     author: "George Orwell",
@@ -106,8 +163,9 @@ export const books: Book[] = [
   {
     name: "Buildit: Building Blinkit in An Evolving India",
     author: "Albinder Dhindsa",
-    status: "reading",
+    status: "completed",
     tags: ["Business"],
+    completedYear: 2026,
   },
   {
     name: "Angels & Demons",
@@ -126,8 +184,9 @@ export const books: Book[] = [
   {
     name: "Bullshit Jobs",
     author: "David Graeber",
-    status: "reading",
+    status: "completed",
     tags: ["Business"],
+    completedYear: 2026,
   },
   {
     name: "Artemis",
@@ -168,7 +227,7 @@ export const books: Book[] = [
   },
   {
     name: "Phantoms in the Brain",
-    author: "V.S. Ramachandran, Sandra Blakeslee",
+    author: "V. S. Ramachandran, Sandra Blakeslee",
     status: "completed",
     tags: ["Psychology", "Science"],
     completedYear: 2026,
@@ -214,7 +273,7 @@ export const books: Book[] = [
       "https://devshetty.notion.site/The-Flavor-Bible-36d5e52c1e19807a8a0ec4d1c7d99632",
   },
   {
-    name: "Thinking Fast and Slow",
+    name: "Thinking, Fast and Slow",
     author: "Daniel Kahneman",
     status: "completed",
     tags: ["Psychology"],
@@ -224,7 +283,7 @@ export const books: Book[] = [
   },
   {
     name: "Mahabharata",
-    author: "C Rajagopalachari",
+    author: "C. Rajagopalachari",
     status: "completed",
     tags: ["Indian History"],
     completedYear: 2026,
@@ -233,7 +292,7 @@ export const books: Book[] = [
   },
   {
     name: "The Art of Public Speaking",
-    author: "Dale Carnegie",
+    author: "Dale Carnegie, J. Berg Esenwein",
     status: "completed",
     tags: ["Self-help"],
     completedYear: 2026,
@@ -260,7 +319,7 @@ export const books: Book[] = [
   },
   {
     name: "Shiva Trilogy: Part 1 - The Immortals of Meluha",
-    author: "Amish",
+    author: "Amish Tripathi",
     status: "completed",
     completedYear: 2025,
     willReRead: false,
@@ -269,7 +328,7 @@ export const books: Book[] = [
   },
   {
     name: "Shiva Trilogy: Part 2 - The Secret of the Nagas",
-    author: "Amish",
+    author: "Amish Tripathi",
     status: "completed",
     completedYear: 2025,
     willReRead: false,
@@ -278,7 +337,7 @@ export const books: Book[] = [
   },
   {
     name: "Shiva Trilogy: Part 3 - The Oath of the Vayuputras",
-    author: "Amish",
+    author: "Amish Tripathi",
     status: "completed",
     completedYear: 2025,
     willReRead: false,
@@ -286,7 +345,7 @@ export const books: Book[] = [
     tags: ["Mythological Fiction"],
   },
   {
-    name: "21 career hacks for developers: A career guide for Software Engineers",
+    name: "21 Career Hacks for Developers: A Career Guide for Software Engineers",
     author: "Pradeep Sharma",
     status: "completed",
     completedYear: 2025,
@@ -295,7 +354,7 @@ export const books: Book[] = [
     tags: ["Tech"],
   },
   {
-    name: "Merlin's Tour of The Universe",
+    name: "Merlin's Tour of the Universe",
     author: "Neil deGrasse Tyson",
     status: "completed",
     completedYear: 2025,
@@ -331,7 +390,7 @@ export const books: Book[] = [
     tags: ["Self-help", "Psychology"],
   },
   {
-    name: "Proof: The uncertain science of certainity",
+    name: "Proof: The Uncertain Science of Certainty",
     status: "completed",
     author: "Adam Kucharski",
     isRecommended: false,
@@ -342,7 +401,7 @@ export const books: Book[] = [
     tags: ["Science"],
   },
   {
-    name: "Don't believe everything you think",
+    name: "Don't Believe Everything You Think",
     author: "Joseph Nguyen",
     status: "completed",
     isRecommended: true,
@@ -375,7 +434,7 @@ export const books: Book[] = [
     tags: ["Finance"],
   },
   {
-    name: "Attitude is Everything",
+    name: "Attitude Is Everything",
     author: "Jeff Keller",
     status: "completed",
     isRecommended: true,
@@ -398,8 +457,8 @@ export const books: Book[] = [
     tags: ["Self-help"],
   },
   {
-    name: "Transform your Self Talk",
-    author: "Nikk Trenton",
+    name: "Transform Your Self Talk",
+    author: "Nick Trenton",
     status: "completed",
     isRecommended: false,
     willReRead: false,
@@ -430,7 +489,7 @@ export const books: Book[] = [
     tags: ["Self-help"],
   },
   {
-    name: "Eat that Frog",
+    name: "Eat That Frog",
     author: "Brian Tracy",
     status: "completed",
     isRecommended: true,
@@ -491,7 +550,7 @@ export const books: Book[] = [
   },
   {
     name: "Ikigai",
-    author: "Francesc Miralles and Hector Garcia",
+    author: "Francesc Miralles, Hector Garcia",
     status: "completed",
     isRecommended: true,
     willReRead: false,
