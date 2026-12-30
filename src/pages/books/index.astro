@@ -14,17 +14,9 @@ const description = "Books I've read and my thoughts on them";
 const currentlyReading = books.filter((book) => book.status === "reading");
 const completedBooks = books.filter((book) => book.status === "completed");
 
-const booksByYear = completedBooks.reduce(
-  (acc, book) => {
-    const year = book.completedYear || new Date().getFullYear();
-    if (!acc[year]) acc[year] = [];
-    acc[year].push(book);
-    return acc;
-  },
-  {} as Record<number, typeof books>
+const years = [...new Set(completedBooks.map((book) => book.completedYear))].sort(
+  (a, b) => (b ?? 0) - (a ?? 0)
 );
-
-const years = Object.keys(booksByYear).sort((a, b) => Number(b) - Number(a));
 ---
 
 <MainLayout title={title} description={description}>
@@ -74,11 +66,13 @@ const years = Object.keys(booksByYear).sort((a, b) => Number(b) - Number(a));
       {
         years.map((year) => (
           <section>
-            <H2>{year}</H2>
+            <H2>{year ?? "Earlier"}</H2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
-              {booksByYear[Number(year)].map((book) => (
-                <BookCard book={book} />
-              ))}
+              {completedBooks
+                .filter((book) => book.completedYear === year)
+                .map((book) => (
+                  <BookCard book={book} />
+                ))}
             </div>
           </section>
         ))

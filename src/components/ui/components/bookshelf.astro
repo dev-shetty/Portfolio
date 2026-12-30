@@ -18,13 +18,13 @@ const bookSizes: BookSize[] = [
   <div class="books-row">
     {topReads.map((book, i) => {
       const genre = book.tags?.[0] as Genre | undefined;
-      const color = genre ? tagSpineColors[genre] : "#3a3f50";
+      const color = (genre && tagSpineColors[genre]) ?? "#3a3f50";
       const { height, width, lean } = bookSizes[i] ?? { height: 200, width: 56, lean: 0 };
       return (
         <div
           class="book"
           style={`--book-color: ${color}; --book-height: ${height}px; --book-width: ${width}px; --book-lean: ${lean}deg;`}
-          title={`${book.name} — ${book.author}`}
+          title={[book.name, book.author].filter(Boolean).join(" — ")}
         >
           <div class="book-overlay" />
           <div class="book-wear" />
