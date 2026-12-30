@@ -167,6 +167,23 @@ const { Content } = await post.render();
     color: #71717a;
   }
 
+  .prose .task-list-item {
+    list-style-type: none;
+  }
+
+  .prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-block: 1.5rem;
+  }
+
+  .prose :where(th, td) {
+    padding: 0.5rem 1.5rem 0.5rem 0;
+    border-bottom: 1px solid #3f3f46;
+    vertical-align: top;
+  }
+
   .prose details {
     margin: 1.5rem 0;
     padding-left: 1.5rem;
