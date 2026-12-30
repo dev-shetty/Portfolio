@@ -147,7 +147,7 @@ const breadcrumbData = generateBreadcrumbs({
     <!-- Breadcrumb Structured Data -->
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(breadcrumbData)}
+      set:html={JSON.stringify(breadcrumbData).replace(/</g, "\\u003c")}
     />
   </head>
   <body class="text-gray-50">
