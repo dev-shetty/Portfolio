@@ -1,0 +1,726 @@
+{
+  "books": [
+    {
+      "name": "Parashurama: The Axe of Rudra",
+      "author": "Kevin Missal",
+      "status": "reading",
+      "completedYear": null,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Mythological Fiction"
+      ]
+    },
+    {
+      "name": "Brave New World",
+      "author": "Aldous Huxley",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Dystopian",
+        "Fiction"
+      ]
+    },
+    {
+      "name": "Recursion",
+      "author": "Blake Crouch",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Science Fiction",
+        "Thriller"
+      ]
+    },
+    {
+      "name": "Strange Buildings",
+      "author": "Uketsu",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Mystery",
+        "Thriller",
+        "Fiction"
+      ]
+    },
+    {
+      "name": "The Silent Patient",
+      "author": "Alex Michaelides",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Thriller",
+        "Fiction"
+      ]
+    },
+    {
+      "name": "And Then There Were None",
+      "author": "Agatha Christie",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Mystery",
+        "Fiction"
+      ]
+    },
+    {
+      "name": "The Art of Spending Money",
+      "author": "Morgan Housel",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Finance",
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Animal Farm",
+      "author": "George Orwell",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Political Satire",
+        "Dystopian"
+      ]
+    },
+    {
+      "name": "Show Your Work",
+      "author": "Austin Kleon",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Buildit: Building Blinkit in An Evolving India",
+      "author": "Albinder Dhindsa",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Business"
+      ]
+    },
+    {
+      "name": "Angels & Demons",
+      "author": "Dan Brown",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Fiction"
+      ]
+    },
+    {
+      "name": "The Alchemist",
+      "author": "Paulo Coelho",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Fiction"
+      ]
+    },
+    {
+      "name": "Bullshit Jobs",
+      "author": "David Graeber",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Business"
+      ]
+    },
+    {
+      "name": "Artemis",
+      "author": "Andy Weir",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Science Fiction"
+      ]
+    },
+    {
+      "name": "Project Hail Mary",
+      "author": "Andy Weir",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Science Fiction"
+      ]
+    },
+    {
+      "name": "1984",
+      "author": "George Orwell",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Dystopian",
+        "Fiction",
+        "Political Satire"
+      ]
+    },
+    {
+      "name": "Surely You're Joking, Mr. Feynman!",
+      "author": "Richard Feynman, Ralph Leighton",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Biography",
+        "Science"
+      ]
+    },
+    {
+      "name": "Phantoms in the Brain",
+      "author": "V. S. Ramachandran, Sandra Blakeslee",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Psychology",
+        "Science"
+      ]
+    },
+    {
+      "name": "The Martian",
+      "author": "Andy Weir",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Science Fiction"
+      ]
+    },
+    {
+      "name": "What If?",
+      "author": "Randall Munroe",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Science"
+      ]
+    },
+    {
+      "name": "Steal Like an Artist",
+      "author": "Austin Kleon",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "The Flavor Bible",
+      "author": "Karen Page, Andrew Dornenburg",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Science",
+        "Cooking"
+      ]
+    },
+    {
+      "name": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Psychology"
+      ]
+    },
+    {
+      "name": "Mahabharata",
+      "author": "C. Rajagopalachari",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Indian History"
+      ]
+    },
+    {
+      "name": "The Art of Public Speaking",
+      "author": "Dale Carnegie, J. Berg Esenwein",
+      "status": "completed",
+      "completedYear": 2026,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Investing 101",
+      "author": "Michele Cagan",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Finance"
+      ]
+    },
+    {
+      "name": "The Compound Effect",
+      "author": "Darren Hardy",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Shiva Trilogy: Part 1 - The Immortals of Meluha",
+      "author": "Amish Tripathi",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Mythological Fiction"
+      ]
+    },
+    {
+      "name": "Shiva Trilogy: Part 2 - The Secret of the Nagas",
+      "author": "Amish Tripathi",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Mythological Fiction"
+      ]
+    },
+    {
+      "name": "Shiva Trilogy: Part 3 - The Oath of the Vayuputras",
+      "author": "Amish Tripathi",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Mythological Fiction"
+      ]
+    },
+    {
+      "name": "21 Career Hacks for Developers: A Career Guide for Software Engineers",
+      "author": "Pradeep Sharma",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Tech"
+      ]
+    },
+    {
+      "name": "Merlin's Tour of the Universe",
+      "author": "Neil deGrasse Tyson",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Astronomy",
+        "Science"
+      ]
+    },
+    {
+      "name": "The Hard Thing About Hard Things",
+      "author": "Ben Horowitz",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Business"
+      ]
+    },
+    {
+      "name": "Never Split the Difference",
+      "author": "Chris Voss",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Psychology"
+      ]
+    },
+    {
+      "name": "The Art of Thinking Clearly",
+      "author": "Rolf Dobelli",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help",
+        "Psychology"
+      ]
+    },
+    {
+      "name": "Proof: The Uncertain Science of Certainty",
+      "author": "Adam Kucharski",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Science"
+      ]
+    },
+    {
+      "name": "Don't Believe Everything You Think",
+      "author": "Joseph Nguyen",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Refactoring UI",
+      "author": "Adam Wathan, Steve Schoger",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Tech"
+      ]
+    },
+    {
+      "name": "Rich Dad Poor Dad",
+      "author": "Robert Kiyosaki",
+      "status": "completed",
+      "completedYear": 2023,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Finance"
+      ]
+    },
+    {
+      "name": "Attitude Is Everything",
+      "author": "Jeff Keller",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Drive",
+      "author": "Daniel H. Pink",
+      "status": "completed",
+      "completedYear": 2024,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Transform Your Self Talk",
+      "author": "Nick Trenton",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Rework",
+      "author": "Jason Fried, David Heinemeier Hansson",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help",
+        "Business"
+      ]
+    },
+    {
+      "name": "The Art of Laziness",
+      "author": "Library Mindset",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Eat That Frog",
+      "author": "Brian Tracy",
+      "status": "completed",
+      "completedYear": 2024,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help",
+        "Productivity"
+      ]
+    },
+    {
+      "name": "Daiva",
+      "author": "K. Hari Kumar",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Indian History"
+      ]
+    },
+    {
+      "name": "The Almanack of Naval Ravikant",
+      "author": "Eric Jorgenson",
+      "status": "completed",
+      "completedYear": 2024,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Flirting with Stocks",
+      "author": "Anil Lamba",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Finance"
+      ]
+    },
+    {
+      "name": "Focus on What Matters",
+      "author": "Darius Foroux",
+      "status": "completed",
+      "completedYear": 2024,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Do Epic Shit",
+      "author": "Ankur Warikoo",
+      "status": "completed",
+      "completedYear": 2023,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Ikigai",
+      "author": "Francesc Miralles, Hector Garcia",
+      "status": "completed",
+      "completedYear": 2024,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Mahagatha",
+      "author": "Satyarth Nayak",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Indian History"
+      ]
+    },
+    {
+      "name": "The Power of Your Subconscious Mind",
+      "author": "Joseph Murphy",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "The Psychology of Money",
+      "author": "Morgan Housel",
+      "status": "completed",
+      "completedYear": 2024,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Finance"
+      ]
+    },
+    {
+      "name": "Steve Jobs",
+      "author": "Walter Isaacson",
+      "status": "completed",
+      "completedYear": 2024,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Biography"
+      ]
+    },
+    {
+      "name": "The Subtle Art of Not Giving a F*ck",
+      "author": "Mark Manson",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Atomic Habits",
+      "author": "James Clear",
+      "status": "completed",
+      "completedYear": 2023,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Deep Work",
+      "author": "Cal Newport",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Productivity"
+      ]
+    },
+    {
+      "name": "Who Moved My Cheese",
+      "author": "Spencer Johnson",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Start with Why",
+      "author": "Simon Sinek",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Self-help",
+        "Business"
+      ]
+    },
+    {
+      "name": "Zero to One",
+      "author": "Peter Thiel",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": true,
+      "tags": [
+        "Business"
+      ]
+    },
+    {
+      "name": "Remote",
+      "author": "Jason Fried, David Heinemeier Hansson",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": false,
+      "willReRead": false,
+      "tags": [
+        "Business"
+      ]
+    },
+    {
+      "name": "Principles",
+      "author": "Ray Dalio",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Self-help"
+      ]
+    },
+    {
+      "name": "Advanced React: Deep dives, Investigations, Performance Patterns and Techniques",
+      "author": "Nadia Makarevich",
+      "status": "completed",
+      "completedYear": 2025,
+      "isRecommended": true,
+      "willReRead": false,
+      "tags": [
+        "Tech"
+      ]
+    }
+  ]
+}

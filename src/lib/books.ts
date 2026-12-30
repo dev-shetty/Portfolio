@@ -1,3 +1,5 @@
+import booksFile from "@/data/books.json";
+
 export const GENRES = [
   "Psychology",
   "Finance",
@@ -67,14 +69,14 @@ export interface Book {
   name: string
   author: string
   thoughts?: string
-  isRecommended?: boolean
+  isRecommended: boolean
   isRecommendedComments?: string
-  willReRead?: boolean
+  willReRead: boolean
   willReReadComments?: string
   status: "reading" | "completed"
-  completedYear?: number
+  completedYear: number | null
   notionLink?: string
-  tags?: Genre[]
+  tags: Genre[]
 }
 
 export const TOP_READS: Book["name"][] = [
@@ -86,606 +88,54 @@ export const TOP_READS: Book["name"][] = [
   "The Art of Thinking Clearly",
 ];
 
-export const books: Book[] = [
-  {
-    name: "Parashurama: The Axe of Rudra",
-    author: "Kevin Missal",
-    status: "reading",
-    tags: ["Mythological Fiction"],
-  },
-  {
-    name: "Brave New World",
-    author: "Aldous Huxley",
-    status: "completed",
-    tags: ["Dystopian", "Fiction"],
-    completedYear: 2026,
-    isRecommended: true,
-  },
-  {
-    name: "Recursion",
-    author: "Blake Crouch",
-    status: "completed",
-    tags: ["Science Fiction", "Thriller"],
-    completedYear: 2026,
-    isRecommended: true,
-  },
-  {
-    name: "Strange Buildings",
-    author: "Uketsu",
-    status: "completed",
-    tags: ["Mystery", "Thriller", "Fiction"],
-    completedYear: 2026,
-    isRecommended: true,
-  },
-  {
-    name: "The Silent Patient",
-    author: "Alex Michaelides",
-    status: "completed",
-    tags: ["Thriller", "Fiction"],
-    completedYear: 2026,
-    isRecommended: true,
-  },
-  {
-    name: "And Then There Were None",
-    author: "Agatha Christie",
-    status: "completed",
-    tags: ["Mystery", "Fiction"],
-    completedYear: 2026,
-  },
-  {
-    name: "The Art of Spending Money",
-    author: "Morgan Housel",
-    status: "completed",
-    tags: ["Finance", "Self-help"],
-    completedYear: 2026,
-  },
-  {
-    name: "Animal Farm",
-    author: "George Orwell",
-    status: "completed",
-    completedYear: 2026,
-    isRecommended: true,
-    willReRead: false,
+const notionLinks: Record<Book["name"], string> = {
+  "Animal Farm":
+    "https://devshetty.notion.site/Animal-Farm-32c5e52c1e198090a6dce278fe1b5196",
+  "Project Hail Mary":
+    "https://devshetty.notion.site/Project-Hail-Mary-37a5e52c1e19807e8d4cf2c5a7dee9d2",
+  "Phantoms in the Brain":
+    "https://devshetty.notion.site/Phantoms-in-the-brain-2d15e52c1e1980b09036dccd9947c48c",
+  "The Flavor Bible":
+    "https://devshetty.notion.site/The-Flavor-Bible-36d5e52c1e19807a8a0ec4d1c7d99632",
+  "Don't Believe Everything You Think":
+    "https://devshetty.notion.site/Don-t-believe-everything-you-think-1a35e52c1e1980678745d20f7dfbe991",
+  "Rich Dad Poor Dad":
+    "https://devshetty.notion.site/Rich-Dad-Poor-Dad-21a5e52c1e1980a889e8e77c8e246fb8",
+  "Attitude Is Everything":
+    "https://devshetty.notion.site/Attitude-is-Everything-21a5e52c1e1980eea754cdd32f05cba4",
+  "Drive":
+    "https://devshetty.notion.site/Drive-21a5e52c1e1980418328df1a89134d1a",
+  "Transform Your Self Talk":
+    "https://devshetty.notion.site/Transform-your-Self-Talk-21a5e52c1e198012b09bf9a77f3aa614",
+  "Rework":
+    "https://devshetty.notion.site/Rework-21a5e52c1e1980bb92a2e2c89ce4028a",
+  "Eat That Frog":
+    "https://devshetty.notion.site/Eat-that-Frog-21a5e52c1e198080a866da32fe7305ed",
+  "Do Epic Shit":
+    "https://devshetty.notion.site/Do-Epic-Shit-21a5e52c1e198088885dcdcb1086f802",
+  "Ikigai":
+    "https://devshetty.notion.site/Ikigai-21a5e52c1e19807791c9cdf3d04978c4",
+  "The Power of Your Subconscious Mind":
+    "https://devshetty.notion.site/The-Power-of-Your-Subconscious-Mind-21a5e52c1e198014b887ea60a667b15f",
+  "Who Moved My Cheese":
+    "https://devshetty.notion.site/Who-Moved-My-Cheese-21a5e52c1e1980c59de9f115f31f0f18",
+  "Start with Why":
+    "https://devshetty.notion.site/Start-with-Why-21a5e52c1e1980c9a1c1e0f5469e1f3c",
+};
+
+const recommendedComments: Record<Book["name"], string> = {
+  "Proof: The Uncertain Science of Certainty":
+    "Skim read the last few chapters, worth if you're curious about maths origins, and probability.",
+};
+
+export const books: Book[] = (booksFile.books as Book[]).map((book) => ({
+  ...book,
+  isRecommendedComments: recommendedComments[book.name],
+  ...(notionLinks[book.name] && {
     thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Animal-Farm-32c5e52c1e198090a6dce278fe1b5196",
-    tags: ["Political Satire", "Dystopian"],
-  },
-  {
-    name: "Show Your Work",
-    author: "Austin Kleon",
-    status: "completed",
-    tags: ["Self-help"],
-    completedYear: 2026,
-    isRecommended: true,
-    willReRead: true,
-  },
-  {
-    name: "Buildit: Building Blinkit in An Evolving India",
-    author: "Albinder Dhindsa",
-    status: "completed",
-    tags: ["Business"],
-    completedYear: 2026,
-  },
-  {
-    name: "Angels & Demons",
-    author: "Dan Brown",
-    status: "completed",
-    tags: ["Fiction"],
-    completedYear: 2026,
-  },
-  {
-    name: "The Alchemist",
-    author: "Paulo Coelho",
-    status: "completed",
-    tags: ["Fiction"],
-    completedYear: 2026,
-  },
-  {
-    name: "Bullshit Jobs",
-    author: "David Graeber",
-    status: "completed",
-    tags: ["Business"],
-    completedYear: 2026,
-  },
-  {
-    name: "Artemis",
-    author: "Andy Weir",
-    status: "completed",
-    tags: ["Science Fiction"],
-    completedYear: 2026,
-    isRecommended: true,
-  },
-  {
-    name: "Project Hail Mary",
-    author: "Andy Weir",
-    status: "completed",
-    tags: ["Science Fiction"],
-    completedYear: 2026,
-    isRecommended: true,
-    willReRead: false,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Project-Hail-Mary-37a5e52c1e19807e8d4cf2c5a7dee9d2",
-  },
-  {
-    name: "1984",
-    author: "George Orwell",
-    status: "completed",
-    tags: ["Dystopian", "Fiction", "Political Satire"],
-    completedYear: 2026,
-    isRecommended: true,
-    willReRead: false,
-  },
-  {
-    name: "Surely You're Joking, Mr. Feynman!",
-    author: "Richard Feynman, Ralph Leighton",
-    status: "completed",
-    tags: ["Biography", "Science"],
-    completedYear: 2026,
-    isRecommended: true,
-  },
-  {
-    name: "Phantoms in the Brain",
-    author: "V. S. Ramachandran, Sandra Blakeslee",
-    status: "completed",
-    tags: ["Psychology", "Science"],
-    completedYear: 2026,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Phantoms-in-the-brain-2d15e52c1e1980b09036dccd9947c48c",
-  },
-  {
-    name: "The Martian",
-    author: "Andy Weir",
-    status: "completed",
-    tags: ["Science Fiction"],
-    completedYear: 2026,
-    isRecommended: true,
-    willReRead: false,
-  },
-  {
-    name: "What If?",
-    author: "Randall Munroe",
-    status: "completed",
-    tags: ["Science"],
-    completedYear: 2026,
-    isRecommended: true,
-    willReRead: true,
-  },
-  {
-    name: "Steal Like an Artist",
-    author: "Austin Kleon",
-    status: "completed",
-    tags: ["Self-help"],
-    completedYear: 2026,
-    isRecommended: true,
-    willReRead: true,
-  },
-  {
-    name: "The Flavor Bible",
-    author: "Karen Page, Andrew Dornenburg",
-    status: "completed",
-    tags: ["Science", "Cooking"],
-    completedYear: 2026,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/The-Flavor-Bible-36d5e52c1e19807a8a0ec4d1c7d99632",
-  },
-  {
-    name: "Thinking, Fast and Slow",
-    author: "Daniel Kahneman",
-    status: "completed",
-    tags: ["Psychology"],
-    completedYear: 2026,
-    isRecommended: true,
-    willReRead: false,
-  },
-  {
-    name: "Mahabharata",
-    author: "C. Rajagopalachari",
-    status: "completed",
-    tags: ["Indian History"],
-    completedYear: 2026,
-    isRecommended: true,
-    willReRead: false,
-  },
-  {
-    name: "The Art of Public Speaking",
-    author: "Dale Carnegie, J. Berg Esenwein",
-    status: "completed",
-    tags: ["Self-help"],
-    completedYear: 2026,
-    isRecommended: false,
-    willReRead: false,
-  },
-  {
-    name: "Investing 101",
-    author: "Michele Cagan",
-    status: "completed",
-    completedYear: 2025,
-    willReRead: false,
-    isRecommended: true,
-    tags: ["Finance"],
-  },
-  {
-    name: "The Compound Effect",
-    author: "Darren Hardy",
-    status: "completed",
-    completedYear: 2025,
-    willReRead: false,
-    isRecommended: true,
-    tags: ["Self-help"],
-  },
-  {
-    name: "Shiva Trilogy: Part 1 - The Immortals of Meluha",
-    author: "Amish Tripathi",
-    status: "completed",
-    completedYear: 2025,
-    willReRead: false,
-    isRecommended: true,
-    tags: ["Mythological Fiction"],
-  },
-  {
-    name: "Shiva Trilogy: Part 2 - The Secret of the Nagas",
-    author: "Amish Tripathi",
-    status: "completed",
-    completedYear: 2025,
-    willReRead: false,
-    isRecommended: true,
-    tags: ["Mythological Fiction"],
-  },
-  {
-    name: "Shiva Trilogy: Part 3 - The Oath of the Vayuputras",
-    author: "Amish Tripathi",
-    status: "completed",
-    completedYear: 2025,
-    willReRead: false,
-    isRecommended: true,
-    tags: ["Mythological Fiction"],
-  },
-  {
-    name: "21 Career Hacks for Developers: A Career Guide for Software Engineers",
-    author: "Pradeep Sharma",
-    status: "completed",
-    completedYear: 2025,
-    willReRead: false,
-    isRecommended: true,
-    tags: ["Tech"],
-  },
-  {
-    name: "Merlin's Tour of the Universe",
-    author: "Neil deGrasse Tyson",
-    status: "completed",
-    completedYear: 2025,
-    willReRead: false,
-    isRecommended: true,
-    tags: ["Astronomy", "Science"],
-  },
-  {
-    name: "The Hard Thing About Hard Things",
-    author: "Ben Horowitz",
-    status: "completed",
-    completedYear: 2025,
-    willReRead: false,
-    isRecommended: true,
-    tags: ["Business"],
-  },
-  {
-    name: "Never Split the Difference",
-    author: "Chris Voss",
-    status: "completed",
-    completedYear: 2025,
-    isRecommended: true,
-    willReRead: true,
-    tags: ["Psychology"],
-  },
-  {
-    name: "The Art of Thinking Clearly",
-    author: "Rolf Dobelli",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2025,
-    tags: ["Self-help", "Psychology"],
-  },
-  {
-    name: "Proof: The Uncertain Science of Certainty",
-    status: "completed",
-    author: "Adam Kucharski",
-    isRecommended: false,
-    isRecommendedComments:
-      "Skim read the last few chapters, worth if you're curious about maths origins, and probability.",
-    willReRead: false,
-    completedYear: 2025,
-    tags: ["Science"],
-  },
-  {
-    name: "Don't Believe Everything You Think",
-    author: "Joseph Nguyen",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2025,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Don-t-believe-everything-you-think-1a35e52c1e1980678745d20f7dfbe991",
-    tags: ["Self-help"],
-  },
-  {
-    name: "Refactoring UI",
-    author: "Adam Wathan, Steve Schoger",
-    status: "completed",
-    completedYear: 2025,
-    willReRead: true,
-    isRecommended: true,
-    tags: ["Tech"],
-  },
-  {
-    name: "Rich Dad Poor Dad",
-    author: "Robert Kiyosaki",
-    status: "completed",
-    isRecommended: false,
-    willReRead: false,
-    completedYear: 2023,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Rich-Dad-Poor-Dad-21a5e52c1e1980a889e8e77c8e246fb8",
-    tags: ["Finance"],
-  },
-  {
-    name: "Attitude Is Everything",
-    author: "Jeff Keller",
-    status: "completed",
-    isRecommended: true,
-    willReRead: false,
-    completedYear: 2025,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Attitude-is-Everything-21a5e52c1e1980eea754cdd32f05cba4",
-    tags: ["Self-help"],
-  },
-  {
-    name: "Drive",
-    author: "Daniel H. Pink",
-    status: "completed",
-    isRecommended: false,
-    willReRead: false,
-    completedYear: 2024,
-    thoughts: "Available on Notion",
-    notionLink: "https://devshetty.notion.site/Drive-21a5e52c1e1980418328df1a89134d1a",
-    tags: ["Self-help"],
-  },
-  {
-    name: "Transform Your Self Talk",
-    author: "Nick Trenton",
-    status: "completed",
-    isRecommended: false,
-    willReRead: false,
-    completedYear: 2025,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Transform-your-Self-Talk-21a5e52c1e198012b09bf9a77f3aa614",
-    tags: ["Self-help"],
-  },
-  {
-    name: "Rework",
-    author: "Jason Fried, David Heinemeier Hansson",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2025,
-    thoughts: "Available on Notion",
-    notionLink: "https://devshetty.notion.site/Rework-21a5e52c1e1980bb92a2e2c89ce4028a",
-    tags: ["Self-help", "Business"],
-  },
-  {
-    name: "The Art of Laziness",
-    author: "Library Mindset",
-    status: "completed",
-    isRecommended: false,
-    willReRead: false,
-    completedYear: 2025,
-    tags: ["Self-help"],
-  },
-  {
-    name: "Eat That Frog",
-    author: "Brian Tracy",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2024,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Eat-that-Frog-21a5e52c1e198080a866da32fe7305ed",
-    tags: ["Self-help", "Productivity"],
-  },
-  {
-    name: "Daiva",
-    author: "K. Hari Kumar",
-    status: "completed",
-    isRecommended: true,
-    willReRead: false,
-    completedYear: 2025,
-    tags: ["Indian History"],
-  },
-  {
-    name: "The Almanack of Naval Ravikant",
-    author: "Eric Jorgenson",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2024,
-    tags: ["Self-help"],
-  },
-  {
-    name: "Flirting with Stocks",
-    author: "Anil Lamba",
-    status: "completed",
-    isRecommended: true,
-    willReRead: false,
-    completedYear: 2025,
-    tags: ["Finance"],
-  },
-  {
-    name: "Focus on What Matters",
-    author: "Darius Foroux",
-    status: "completed",
-    isRecommended: false,
-    willReRead: false,
-    completedYear: 2024,
-    tags: ["Self-help"],
-  },
-  {
-    name: "Do Epic Shit",
-    author: "Ankur Warikoo",
-    status: "completed",
-    isRecommended: false,
-    willReRead: false,
-    completedYear: 2023,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Do-Epic-Shit-21a5e52c1e198088885dcdcb1086f802",
-    tags: ["Self-help"],
-  },
-  {
-    name: "Ikigai",
-    author: "Francesc Miralles, Hector Garcia",
-    status: "completed",
-    isRecommended: true,
-    willReRead: false,
-    completedYear: 2024,
-    thoughts: "Available on Notion",
-    notionLink: "https://devshetty.notion.site/Ikigai-21a5e52c1e19807791c9cdf3d04978c4",
-    tags: ["Self-help"],
-  },
-  {
-    name: "Mahagatha",
-    author: "Satyarth Nayak",
-    status: "completed",
-    isRecommended: true,
-    willReRead: false,
-    completedYear: 2025,
-    tags: ["Indian History"],
-  },
-  {
-    name: "The Power of Your Subconscious Mind",
-    author: "Joseph Murphy",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2025,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/The-Power-of-Your-Subconscious-Mind-21a5e52c1e198014b887ea60a667b15f",
-    tags: ["Self-help"],
-  },
-  {
-    name: "The Psychology of Money",
-    author: "Morgan Housel",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2024,
-    tags: ["Finance"],
-  },
-  {
-    name: "Steve Jobs",
-    author: "Walter Isaacson",
-    status: "completed",
-    isRecommended: false,
-    willReRead: false,
-    completedYear: 2024,
-    tags: ["Biography"],
-  },
-  {
-    name: "The Subtle Art of Not Giving a F*ck",
-    author: "Mark Manson",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2025,
-    tags: ["Self-help"],
-  },
-  {
-    name: "Atomic Habits",
-    author: "James Clear",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2023,
-    tags: ["Self-help"],
-  },
-  {
-    name: "Deep Work",
-    author: "Cal Newport",
-    status: "completed",
-    isRecommended: true,
-    willReRead: false,
-    completedYear: 2025,
-    tags: ["Productivity"],
-  },
-  {
-    name: "Who Moved My Cheese",
-    author: "Spencer Johnson",
-    status: "completed",
-    isRecommended: true,
-    willReRead: false,
-    completedYear: 2025,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Who-Moved-My-Cheese-21a5e52c1e1980c59de9f115f31f0f18",
-    tags: ["Self-help"],
-  },
-  {
-    name: "Start with Why",
-    author: "Simon Sinek",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2025,
-    thoughts: "Available on Notion",
-    notionLink:
-      "https://devshetty.notion.site/Start-with-Why-21a5e52c1e1980c9a1c1e0f5469e1f3c",
-    tags: ["Self-help", "Business"],
-  },
-  {
-    name: "Zero to One",
-    author: "Peter Thiel",
-    status: "completed",
-    isRecommended: true,
-    willReRead: true,
-    completedYear: 2025,
-    tags: ["Business"],
-  },
-  {
-    name: "Remote",
-    author: "Jason Fried, David Heinemeier Hansson",
-    status: "completed",
-    isRecommended: false,
-    willReRead: false,
-    completedYear: 2025,
-    tags: ["Business"],
-  },
-  {
-    name: "Principles",
-    author: "Ray Dalio",
-    status: "completed",
-    isRecommended: true,
-    willReRead: false,
-    completedYear: 2025,
-    tags: ["Self-help"],
-  },
-  {
-    name: "Advanced React: Deep dives, Investigations, Performance Patterns and Techniques",
-    author: "Nadia Makarevich",
-    status: "completed",
-    isRecommended: true,
-    willReRead: false,
-    completedYear: 2025,
-    tags: ["Tech"],
-  },
-]
+    notionLink: notionLinks[book.name],
+  }),
+}));
 
 export const topReads = TOP_READS
   .map((name) => books.find((b) => b.name === name)!)
