@@ -185,9 +185,7 @@ It doesn't need to know who Ravi is to suggest the next step. If it replies with
 
 This part was easy. What worried me was that some day I would add a new feature, be in a hurry, and send the text directly without doing any of this. It would work perfectly fine, and I would never notice.
 
-So I made TypeScript remember it for me. Think of it as a "checked" stamp on the text. Normal text is a `string`, and text which has gone through the swap is `Redacted`
-
-So I made TypeScript remember it for me. For TypeScript, normal text and swapped text are two different types: `string` and `Redacted`.
+So I made TypeScript remember it for me. Think of it as a "checked" stamp on the text. Normal text is a `string`, and text which has gone through the swap is `Redacted`.
 
 At runtime they're the same string. Only this one file can make a Redacted, and the function which calls the model only accepts a Redacted
 
