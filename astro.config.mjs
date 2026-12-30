@@ -7,6 +7,7 @@ import react from "@astrojs/react";
 import markdoc from "@astrojs/markdoc";
 
 import vercel from "@astrojs/vercel";
+import { videoLinks } from "./src/lib/videoLinks.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -18,7 +19,7 @@ export default defineConfig({
     mdx({
       syntaxHighlight: "prism",
       remarkPlugins: [],
-      rehypePlugins: [],
+      rehypePlugins: [videoLinks],
     }),
     markdoc(),
     react(),
