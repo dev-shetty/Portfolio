@@ -1,0 +1,313 @@
+---
+title: "Building my own Personal OS"
+description: "My tasks, notes, calendar and expenses were in different apps, so I built and self-hosted one app for all of them. Here's what it does, how it's built, and how Claude uses it without seeing everything."
+date: 2026-12-30
+tags: ["Self-hosting","Cloudflare","Tailscale","Privacy","Nextjs"]
+coverImage: ""
+---
+
+import CodeBlock from "@/components/blog/code-block.astro"
+
+Till a few weeks back my life was spread all over the place. My tasks were in [Notion](https://www.notion.com), along with a habit tracker, and journals. The links I wanted to read were in WhatsApp, sent to myself and never opened again. My expenses were in Google Sheets, my calendar was in a separate app, and the gym was never tracked at all.
+
+Each of these was working fine on its own, but none of them knew about the others. At some point it was a management hell.
+
+I was anyway looking for a side project, so I thought why not build the entire thing myself, the way **I** want it. I'm pretty sure I have spent more time building it than it will ever save me, but it was a lot of fun, so I'm not complaining.
+
+I call it Personal OS (yeah, I'm not good with names, hindsight should have called it LifeOS).
+
+TL;DR: It's a self-hosted app where each part of my day is a module, and I can use it from Claude as well, without giving Claude access to everything. The first half of this blog is about what it does, and the second half is about [how it's built](https://dev.shetty.me/blog/building-my-own-personal-os#how-is-it-built), so feel free to jump to the part you like.
+
+> This blog was written and published by my Personal OS :)
+
+![\[Video: tour.mp4\] A 61 second tour of the app, without sound](/blog/building-my-own-personal-os/c5035b4268.webp)
+
+> I have filled the app with dummy data for the video and the screenshots, so please don't judge me by the expenses :)
+
+## What does it do?
+
+I have built 9 modules till now, which are Tasks, Habits, Calendar, Reading, Books, Documents, Learning, Money and Workouts. If I explain all of them this will become a documentation, so let me just show the parts which I like the most.
+
+### Time tracking is much more intuitive
+
+![The Today page, with the time to leave for a movie](/blog/building-my-own-personal-os/8bda02f832.webp)
+
+This is the page I see when I open the app. Let's say I have a movie with a friend at 7, and the mall is around 40 minutes from my place. I have saved that distance once in the app, so now whenever I add something at that mall, it does the math and tells me to leave at 6:10. It also keeps 10 minutes extra, because there's always some traffic.
+
+You can also see "File GSTR-1" at the bottom. There's a story behind that one, I have managed to pay the fine for filing my GST late, and not once, a few times. It's not that I didn't know the date, I just remembered it a day after. So now anything with a deadline starts showing up on this page a few days before, and it stays there until I actually do it. And it is a recurring event, that shows up every month.
+
+### I type things the way I say them
+
+I'm lazy when it comes to filling forms. If adding a task means picking a date, then a time, then a project from a dropdown, I know I won't do it after the first week (I see you Notion). So I just type the entire thing in one line, the way I would text it to someone, and the app figures out the rest.
+
+![A task typed in one line](/blog/building-my-own-personal-os/e8b41d77f6.webp)
+
+I liked this so much that I did the same thing for expenses. When I get down from an auto, I type "180 auto to office" and that's my expense added.
+
+![The Money page, over budget because of eating out](/blog/building-my-own-personal-os/7e542c22d5.webp)
+
+This page also tells me where all the money went. As you can see, in the dummy data I'm 120% over my budget for eating out. I wish I could say that I made up that number without any inspiration.
+
+There's also a small eye icon at the top which hides all the amounts, because people do look at your phone in the bus.
+
+And then I did it for workouts as well, so between two sets I just type "OHP 40kg 3x8". The app knows which muscles an exercise works on, so it can color them based on what I trained in the week.
+
+![The muscles trained this week](/blog/building-my-own-personal-os/00852b7aae.webp)
+
+This is my favourite screen in the entire app, mostly because you can't hide a skipped leg day from it. There's also a chart for each exercise, to see if I'm getting any stronger or just paying the gym fees.
+
+![The bench press going up over the weeks](/blog/building-my-own-personal-os/b7432935fc.webp)
+
+You might think there's an AI reading these lines, but there isn't. It's normal code with a bunch of rules, which means it's instant, it's free, and it reads the same line in the same way every time :)
+
+### It helps when I'm stuck
+
+Some things are too big to be a single task. Let's say I'm conducting a conference. There's the schedule to create, the internet to sort out at the venue, emails to the participants, posters, marketing, booking hotels, getting quotes, and it keeps going. If I just write "Conduct the conference" in my todo list, it will sit there for a month, because I don't know where to start. So for these I have epics, where I can break it down into small steps.
+
+![The steps of a conference, with dates and people](/blog/building-my-own-personal-os/84fb3850de.webp)
+
+And this is a place where I do use AI. When I can't think of what comes next, I click on "Suggest steps" and it gives me a few. I add the ones which make sense and ignore the rest. It's usually something obvious that I had forgotten, like testing the mics and the projector a day before.
+
+![Steps suggested by AI for the conference](/blog/building-my-own-personal-os/004365c27a.webp)
+
+## How is it built?
+
+Now the part I actually enjoyed. The stack is quite boring, and I did that on purpose, since I'm the only one who has to fix it when it breaks
+
+- [Next.js](https://nextjs.org) and [Tailwind](https://tailwindcss.com) for the app, and it's a [PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps) so I have it installed on my phone as well
+- [SQLite](https://sqlite.org) with [Drizzle](https://orm.drizzle.team), so the entire database is one single file
+- Everything runs in one Node process on a small VPS with 4 GB of RAM. I don't have Redis, or a queue, or Docker in this, because for one user I really don't need them
+
+What I spent most of my time on is how the features fit together. I knew I would keep adding things to this app, and I didn't want to touch 10 different files each time I do that.
+
+### Everything is a module
+
+So each feature is a module, which is basically a folder with a `manifest.ts` in it. The manifest tells the app everything it needs to know about that module. This is the actual one for Habits
+
+![The manifest of the Habits module, with notes on each part](/blog/building-my-own-personal-os/9c0de1a473.webp)
+
+The rest of the app just reads these manifests. The sidebar gets its links from there, the scheduler gets its cron jobs, the database gets its migrations, and the [MCP](https://modelcontextprotocol.io) server gets its tools. So when I want to add a new module, I create the folder and add it to this list, and it shows up everywhere
+
+**modules/index.ts**
+
+<CodeBlock language="typescript" code={`export const manifests: ModuleManifest[] = [
+\x20   tasksManifest,
+\x20   habitsManifest,
+\x20   eventsManifest,
+\x20   // ...
+];`} />
+
+It also means I can turn off a module from the settings if I'm not using it. The pages and the tools go away, but the data stays, so I can turn it on again later.
+
+### Every action is a tool
+
+Whatever you can do in the app, like ticking a habit, adding an expense or deleting a task, is written as a "tool". When I click on a button it runs a tool, and when Claude wants to do the same thing it runs the same tool. So I write it once and both of us can use it.
+
+While writing a tool I also have to mention two things, how risky it is and how private its data is. This is how it looks for a tool which changes something
+
+**core/types**
+
+<CodeBlock language="typescript" code={`type Risk = "read" | "write" | "permanent" | "person";
+type Tier = 0 | 1 | 2;
+
+interface WriteTool<I, O> extends ToolBase<I> {
+\x20   risk: "write";
+\x20   run(ctx: ToolCtx, input: I): Promise<O>;
+\x20   undo(ctx: ToolCtx, input: I, output: O): Promise<void>;
+\x20   canUndo(ctx: ToolCtx, input: I, output: O): boolean;
+\x20   describe(ctx: ToolCtx, input: I, output: O): ActivityText;
+}`} />
+
+The part I like here is `undo`, and it's mandatory, so if I write a tool that changes something and forget to write how to undo it, [TypeScript](https://www.typescriptlang.org) won't let me build the app. I have forgotten enough things in my life to know that I need this lol
+
+### One gate runs all the tools
+
+I also didn't want to check the permissions in every tool, because I'm sure I would miss it in one of them. So a tool can't be run directly. You have to go through one function called `runTool()`, and that's the only one which can run it.
+
+![All the tools go through runTool, which acts by the risk](/blog/building-my-own-personal-os/a87671484d.webp)
+
+It checks the input, checks if the module is turned on, and makes an entry in the log. After that it depends on the risk which the tool had mentioned
+
+- If it's a **read**, it just runs
+- If it's a **write**, it runs, and I can undo it later from the Activity page
+- If it's **permanent**, like deleting something, it doesn't run. It goes to my Inbox and waits there till I say yes
+- If it's for another **person**, like an email, it can only write a draft. I have to send it on my own
+
+### Modules can't import each other
+
+This is a rule I made after thinking about how these projects usually end up. You import one small function from another feature, then one more, and after a few months you can't remove anything without breaking something else. So I wrote a small [ESLint](https://eslint.org) rule which gives an error if a module imports from another module.
+
+![Nine modules on top of one core](/blog/building-my-own-personal-os/f2bae44e10.webp)
+
+But sometimes they do need to work together. For eg. I can take an article from Reading and put it on my Today page, which belongs to Tasks. The way it works is that Reading tells `core` that its articles can be put on a day, and `core` takes care of the rest. Reading has no idea that something called Tasks exists.
+
+I wasn't sure if all this was worth it for a side project, until I added Books, which was the 9th module. I only had to write the things which are about books. The undo, the activity log, the approval for deletes and the access for Claude were already there, and it felt really good.
+
+(And before you ask if it scales, it scales in features, not in users. It's just me here xD)
+
+## Letting Claude in, but not everywhere
+
+I use [Claude Code](https://claude.com/product/claude-code) almost the entire day (my dark circles are the proof for that), so it was a bit annoying to switch to another app just to add a task. Since everything was already a tool, adding an MCP server on top of it was not a lot of work.
+
+![Claude plans a new year party in the app](/blog/building-my-own-personal-os/0988cf9370.webp)
+
+In this one I asked it to plan a new year party, and to keep the steps only on the days when I'm free. It went through my calendar, skipped the 29th because I had a design review that day, and added the entire plan in the app. It didn't offer to clean the house after the party though.
+
+But as much as I like it, I'm not comfortable with it seeing everything I have. So when I connect Claude, I get to choose what it can do in each module. It can be nothing, only read, or read and write.
+
+![The access of Claude for each module](/blog/building-my-own-personal-os/529db91b26.webp)
+
+In this example it can see my expenses but can't change them, and it can't see my workouts at all. And I'm not doing this by writing "please don't touch my money" in a prompt and hoping that it listens. If I haven't given it access, the MCP server doesn't even tell Claude that those tools exist, so there's nothing for it to call.
+
+I also keep some private stuff in Documents. If there's a password in a page, it's hidden before Claude gets to read it. And if I don't want Claude to see a page at all, I can lock it ;)
+
+I wanted to see if the lock really works, so I made a page with the raise (definitely made up) I want to ask for, locked it, and asked Claude about it.
+
+![Claude cannot find the locked page](/blog/building-my-own-personal-os/3513377851.webp)
+
+It looked in my docs, ideas, tasks, epics and events, and came back saying that it found nothing. The page was open right next to it the entire time.
+
+### What about the app's own AI?
+
+The app also uses a model on its own for a few things, like summarizing an article or suggesting those steps. That model runs on someone else's server, so I don't want to send my text there as it is.
+
+So before anything goes out, the app swaps the private parts with placeholders. Let's say one of my tasks is this
+
+**What I wrote**
+
+<CodeBlock language="text" code={`Call Ravi on 98765 43210 about the hotel`} />
+
+**What the model gets**
+
+<CodeBlock language="text" code={`Call <PERSON_1> on <PHONE_1> about the hotel`} />
+
+It doesn't need to know who Ravi is to suggest the next step. If it replies with "Ask `<PERSON_1>` for the price", my server puts the name back, and I just see "Ask Ravi for the price". It does the same for emails, card numbers and account numbers, and if it's something from Money, the amounts are swapped as well. (For names it can only hide the people that the app knows about, so it's not magic.)
+
+This part was easy. What worried me was that some day I would add a new feature, be in a hurry, and send the text directly without doing any of this. It would work perfectly fine, and I would never notice.
+
+So I made TypeScript remember it for me. Think of it as a "checked" stamp on the text. Normal text is a `string`, and text which has gone through the swap is `Redacted`
+
+So I made TypeScript remember it for me. For TypeScript, normal text and swapped text are two different types: `string` and `Redacted`.
+
+At runtime they're the same string. Only this one file can make a Redacted, and the function which calls the model only accepts a Redacted
+
+**core/redact/redact.ts**
+
+<CodeBlock language="typescript" code={`declare const redacted: unique symbol;
+
+export type Redacted = string & { readonly [redacted]: true };`} />
+
+<CodeBlock language="typescript" code={`callModel("Call Ravi");                  // error, no stamp
+callModel(redactor.redact("Call Ravi")); // works`} />
+
+So if I forget, I get a red line in my editor and the app doesn't build, which is a much better place to find out than anywhere else. I can still force it if I really want to, but then that's on me.
+
+## My bank emails add the expenses
+
+Typing "180 auto to office" is easy, but I know myself, and I'll forget to do it for half of the things I buy. Then I realised that my bank already sends me an email for every payment, so the data is right there, I just have to read it.
+
+![A bank email becomes an expense with a category](/blog/building-my-own-personal-os/9b0c3006b8.webp)
+
+So now when I pay somewhere, the email comes in and the app adds the expense. If I have paid at that place before, it uses the same category. If it's a new place, it asks a model to guess from the name of the shop, and I can check it later. And if even that doesn't work, I get a notification asking "What was it for?", which is also what I ask myself sometimes. If I select remember there, it won't ask me about that place again.
+
+The harder part was getting that email to my server. The easy way was to give the app access to my Gmail, but then it can read all of my emails, and I didn't want that. The other way was a webhook, but for that I would have to open my server to the internet, and I didn't want that either.
+
+So this is what I ended up with
+
+![The path of a bank email through Cloudflare](/blog/building-my-own-personal-os/2884e9533c.webp)
+
+1. Only the emails from the bank are forwarded to a separate address, which is on [Cloudflare Email Routing](https://developers.cloudflare.com/email-routing/)
+2. A small [Worker](https://developers.cloudflare.com/workers/) there encrypts the email as soon as it comes in, and stores it in [D1](https://developers.cloudflare.com/d1/)
+3. My server checks for new ones every 2 minutes, takes them, and deletes them from D1
+
+The nice thing about this is that the Worker only has the [public key](https://en.wikipedia.org/wiki/Public-key_cryptography). It can lock the email but it can't open it, only my server can do that. So even if someone gets into that database, they'll find nothing useful there, and anything older than 7 days gets deleted anyway.
+
+I also thought about what happens if someone finds that address and sends a fake bank email to it, saying I spent 1 lakh somewhere. It checks if the email really came from the bank (using [DMARC](https://en.wikipedia.org/wiki/DMARC)), and if not, it's ignored. I can overspend on my own, I don't need help with that.
+
+I built this very recently and I'm still testing it with my own payments, so I might write about it again once it has seen a few weeks of my spending.
+
+## And then I added my investments (the module i am most excited about)
+
+I add it the same way, "bought 5 INFY at 1500 yesterday". If I don't remember the price, I skip it, and the app takes the closing price of that day.
+
+![The Investments page, with the same money in four indexes](/blog/building-my-own-personal-os/eb663b7251.webp)
+
+It shows the usual things, like what it's all worth and how much I gained. But the part I really wanted is the small table below the chart. It takes the same investment amount, on the same days, and shows what I would have now if I had just put it in an index fund and gone back to sleep.
+
+As you can see, in the dummy data all four of them are winning. (The purchases are made up but the prices are real, so I managed to pick bad stocks even for a demo.)
+
+![How the investments get in, and what comes out](/blog/building-my-own-personal-os/a81497a508.webp)
+
+When I buy something I get an email about it, so it goes through the same Cloudflare path as the bank emails. Some of these emails only say how many shares I got and not the price, so for those the app uses the last closing price before that, and marks it as an estimate.
+
+For the prices, the mutual funds come from [AMFI](https://www.amfiindia.com), which puts out [one big text file](https://portal.amfiindia.com/spages/NAVAll.txt) with every fund in it. The stocks come from NSE, and I found out that they have [an MCP server](https://www.nseindia.com/nse-mcp) now. It's meant for things like Claude, but it's just HTTP in the end, so my app calls it directly without any AI in between.
+
+### Legends say you need to Diversify. So here we are
+
+I have a few US stocks too, and NSE obviously doesn't know anything about Apple. So for those I'm using [Twelve Data](https://twelvedata.com), which gives the closing prices of US stocks and ETFs, and has a free plan. I type "bought 2 AAPL at $230", and the rest works the same way.
+
+![Apple in dollars, with its value and dividends in rupees](/blog/building-my-own-personal-os/60e2068ec4.webp)
+
+The price stays in dollars, but everything I look at is in rupees. Twelve Data is only for the stocks here, the dollar rate comes from [Frankfurter](https://frankfurter.dev). It's a free and open source API which gives the rates of the European Central Bank for each working day, and it doesn't even need a key. What I paid uses the rate of the day I bought it, and what it's worth uses the latest currency rate. So some of my gains are just the rupee falling, and I'm still going to take the credit for it.
+
+### The math is only SQL
+
+I don't let a model do any math with my money, not even a simple addition. It's all SQL, and the units and prices are saved as whole numbers (in millionths), so I don't get those 0.1 + 0.2 surprises while saving them.
+
+The index comparison sounds complicated, but it's a small trick. Each time I put some money in, I pretend that I bought units of the index fund with it, at the price of that day. Then I just count those units, and multiply them by today's price
+
+## Photos in my documents
+
+This one is the newest. I could write documents in the app, but I couldn't add a photo to them, which I realised only after I had told everyone about the app.
+
+![My travel stamps of 2026 in a document, on the laptop and on the phone](/blog/building-my-own-personal-os/30c8a5069f.webp)
+
+Now I can paste a photo or drop it anywhere on the page, and it goes to the line where I dropped it. GIFs work too, which was very important to me.
+
+![What happens to a photo after I drop it](/blog/building-my-own-personal-os/3c9351e82a.webp)
+
+I didn't want to use a separate storage service just for this, so the photos are normal files on my server, in a folder next to the database. When I add one
+
+1. If it's more than 10 MB, the browser makes it smaller before sending it
+2. The server checks the first few bytes to see if it's really an image, since anyone can rename a file to `.png`
+3. Then [sharp](https://sharp.pixelplumbing.com) makes it 2000 px at most and saves it as [WebP](https://developers.google.com/speed/webp). This also removes the hidden data in the photo, like the location where I took it
+
+The document itself is only text, so all it has is a link
+
+**What is saved in the document**
+
+<CodeBlock language="markdown" code={`![My stamps of this year](/api/images/3f9c...?size=1600x2000)`} />
+
+The size is in the link for a reason. The page knows how much space to keep even before the photo loads, so the text doesn't jump around while I'm reading it.
+
+## Keeping it private
+
+By now this app knows my tasks, my money, my notes and how much I can lift, so I didn't want it to be something that anyone can open.
+
+![Tailscale and a passkey before the app](/blog/building-my-own-personal-os/66c048fbe8.webp)
+
+It's not on the public internet at all. I use [Tailscale](https://tailscale.com), which is like a private network between my own devices, and the app is available only inside it. So even if I share the URL with you here, it won't open for you, you won't even get to see the login page.
+
+After that there's a [passkey](https://www.passkeys.io), so I log in with my face or my fingerprint. I didn't add a password at all, because then I would have to remember it. If I lose my phone, I can remove it from the settings and it gets logged out.
+
+Modules can also be configured to ask for the passkey again before they open (thanks to the standard manifest). So even if someone gets my unlocked laptop, they still can't see my bank stuff without my face or my fingerprint.
+
+### Backups
+
+Remember when I said that the entire database is one single file? It's great until you think about what happens if you lose that one file.
+
+![A backup every 15 minutes](/blog/building-my-own-personal-os/8527dde07e.webp)
+
+So every 15 minutes the server makes a copy of it, checks that the copy is not broken, encrypts it with [restic](https://restic.net) and uploads it to [Cloudflare R2](https://developers.cloudflare.com/r2/). The photos go along with it. It cleans up the older ones on its own, but keeps enough of them that I can go back up to 2 years.
+
+## So, was it worth it?
+
+If I only count the time, then no. Adding a task in Notion took me 10 seconds, and I have spent weeks building something so that I can do the same thing in 5.
+
+But I actually like opening this one. If something in it annoys me, I can just go and fix it, and if I want some weird feature which only makes sense for me (like the leave time, or the eye icon for the bus), I don't have to convince anyone to build it.
+
+I'm also a lot more relaxed about letting Claude use it than I thought I would be. It can't touch the things I haven't given it, and if it adds something silly, I just undo it and move on.
+
+I'm still building this, but it's already helping me offload a lot of the mental work. There's still a lot that I want to add, and knowing me, I'll add those before I finish the things which are already in my tasks.
+
+That's it, thanks for reading till here! If you have built something similar for yourself, or you have an idea for what I should add next, do reach out to me on any of my socials, I would love to hear about it :)
