@@ -16,3 +16,5 @@ export function formatDate(date: Date): string {
     day: "numeric",
   }).format(date);
 }
+
+export const isLocalCover = (coverImage: string) => coverImage.startsWith("/");

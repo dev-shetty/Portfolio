@@ -1,6 +1,6 @@
 ---
 import MainLayout from "./main-layout.astro";
-import { formatDate } from "@/lib/helpers";
+import { formatDate, isLocalCover } from "@/lib/helpers";
 import H1 from "@/components/ui/typography/H1.astro";
 import { Icon } from "astro-icon/components";
 import SeriesList from "../components/blog/series-list";
@@ -19,6 +19,10 @@ const {
   draft,
 } = Astro.props;
 
+const ogImage = isLocalCover(coverImage)
+  ? `${siteConfig.url}${coverImage}`
+  : `${siteConfig.url}/api/og/blog/${slug}`;
+
 // Get all posts in the same series (excluding drafts in production)
 let seriesPosts: CollectionEntry<"blog">[] = [];
 if (series) {
@@ -35,7 +39,7 @@ if (series) {
 <MainLayout
   title={`${title} | Deveesh Shetty`}
   description={description}
-  ogImage={`${siteConfig.url}/api/og/blog/${slug}`}
+  ogImage={ogImage}
   draft={draft}
   article={{
     publishedTime: date,
@@ -70,7 +74,7 @@ if (series) {
           <img
             src={coverImage}
             alt={title}
-            class="w-full aspect-video object-cover rounded-lg outline outline-gray-700"
+            class="w-full aspect-video object-cover rounded-lg"
             transition:name={`blog-image-${slug}`}
           />
         )

@@ -1,9 +1,13 @@
 import { ImageResponse } from "@vercel/og"
 import { getCollection, type CollectionEntry } from "astro:content"
 import { createElement } from "react"
+import { isLocalCover } from "@/lib/helpers"
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog")
+  const posts = await getCollection(
+    "blog",
+    ({ data }) => !isLocalCover(data.coverImage)
+  )
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: { post },
