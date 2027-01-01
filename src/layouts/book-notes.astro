@@ -1,0 +1,113 @@
+---
+import MainLayout from "./main-layout.astro";
+import H1 from "@/components/ui/typography/H1.astro";
+import { siteConfig } from "@/config/site";
+import { tagColors, type Book } from "@/lib/books";
+import { icons } from "@/lib/icons";
+import { Icon } from "astro-icon/components";
+
+interface NotesLink {
+  name: string;
+  slug: string;
+}
+
+interface Props {
+  book: Book;
+  previous?: NotesLink;
+  next?: NotesLink;
+}
+
+const { book, previous, next } = Astro.props;
+
+const linkClass =
+  "group flex flex-col gap-1 rounded-lg border border-gray-700 p-4 transition-colors hover:border-gray-600 hover:bg-white/5";
+---
+
+<MainLayout
+  title={`${book.name} | Deveesh Shetty`}
+  description={`My notes on ${book.name} by ${book.author}.`}
+  ogImage={siteConfig.ogImage}
+  article={{ tags: book.tags }}
+>
+  <article class="max-w-3xl mx-auto md:my-16 px-6">
+    <a
+      href="/books"
+      class="inline-flex items-center gap-2 text-gray-400 hover:text-gray-200 mb-8 group transition-colors"
+    >
+      <Icon
+        name="lucide:arrow-left"
+        class="w-4 h-4 transition-transform group-hover:-translate-x-1"
+      />
+      Back to Books
+    </a>
+
+    <header class="space-y-4">
+      <H1 className="leading-tight">{book.name}</H1>
+      <p class="text-lg text-gray-300">{book.author}</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-3 text-gray-400">
+        {book.completedYear && <span>Finished in {book.completedYear}</span>}
+        <span class="inline-flex items-center gap-1.5">
+          <Icon
+            name={icons.Star}
+            class:list={["w-4 h-4", book.isRecommended ? "text-yellow-400" : "text-gray-600"]}
+          />
+          {book.isRecommended ? "Recommended" : "Not recommended"}
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <Icon
+            name={icons.Refresh}
+            class:list={["w-4 h-4", book.willReRead ? "text-blue-400" : "text-gray-600"]}
+          />
+          {book.willReRead ? "Will re-read" : "Will not re-read"}
+        </span>
+        <div class="flex flex-wrap gap-2">
+          {
+            book.tags.map((tag) => (
+              <span class:list={["px-3 py-1 rounded-lg text-sm", tagColors[tag]]}>
+                {tag}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="prose prose-invert prose-lg max-w-none mt-12 leading-relaxed">
+      <slot />
+    </div>
+
+    <nav aria-label="More book notes" class="mt-16 grid gap-4 sm:grid-cols-2">
+      {
+        previous && (
+          <a href={`/books/${previous.slug}`} class={linkClass}>
+            <span class="inline-flex items-center gap-2 text-sm text-gray-400">
+              <Icon
+                name="lucide:arrow-left"
+                class="w-4 h-4 transition-transform group-hover:-translate-x-1"
+              />
+              Previous
+            </span>
+            <span class="font-medium">{previous.name}</span>
+          </a>
+        )
+      }
+      {
+        next && (
+          <a
+            href={`/books/${next.slug}`}
+            class:list={[linkClass, "items-end text-right sm:col-start-2"]}
+          >
+            <span class="inline-flex items-center gap-2 text-sm text-gray-400">
+              Next
+              <Icon
+                name="lucide:arrow-right"
+                class="w-4 h-4 transition-transform group-hover:translate-x-1"
+              />
+            </span>
+            <span class="font-medium">{next.name}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</MainLayout>

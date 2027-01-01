@@ -5,11 +5,15 @@ import H2 from "@/components/ui/typography/H2.astro";
 import BookCard from "@/components/ui/components/book-card.astro";
 import Bookshelf from "@/components/ui/components/bookshelf.astro";
 import { books } from "@/lib/books";
+import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import { icons } from "@/lib/icons";
 
 const title = "Books | Deveesh Shetty";
 const description = "Books I've read and my thoughts on them";
+
+const notes = await getCollection("books");
+const notesSlugs = new Map(notes.map((note) => [note.data.book, note.slug]));
 
 const currentlyReading = books.filter((book) => book.status === "reading");
 const completedBooks = books.filter((book) => book.status === "completed");
@@ -56,7 +60,7 @@ const years = [...new Set(completedBooks.map((book) => book.completedYear))].sor
             <H2>Currently Reading</H2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
               {currentlyReading.map((book) => (
-                <BookCard book={book} />
+                <BookCard book={book} notesSlug={notesSlugs.get(book.name)} />
               ))}
             </div>
           </section>
@@ -71,7 +75,7 @@ const years = [...new Set(completedBooks.map((book) => book.completedYear))].sor
               {completedBooks
                 .filter((book) => book.completedYear === year)
                 .map((book) => (
-                  <BookCard book={book} />
+                  <BookCard book={book} notesSlug={notesSlugs.get(book.name)} />
                 ))}
             </div>
           </section>

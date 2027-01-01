@@ -1,0 +1,37 @@
+---
+import BookNotes from "@/layouts/book-notes.astro";
+import { books, type Book } from "@/lib/books";
+import { getCollection, type CollectionEntry } from "astro:content";
+import "@/styles/prose.css";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("books");
+  const entries = books.flatMap((book) => {
+    const note = notes.find(({ data }) => data.book === book.name);
+    return note ? [{ book, note }] : [];
+  });
+  const links = entries.map(({ book, note }) => ({
+    name: book.name,
+    slug: note.slug,
+  }));
+
+  return entries.map(({ book, note }, index) => ({
+    params: { slug: note.slug },
+    props: { book, note, previous: links[index - 1], next: links[index + 1] },
+  }));
+}
+
+interface Props {
+  book: Book;
+  note: CollectionEntry<"books">;
+  previous?: { name: string; slug: string };
+  next?: { name: string; slug: string };
+}
+
+const { book, note, previous, next } = Astro.props;
+const { Content } = await note.render();
+---
+
+<BookNotes book={book} previous={previous} next={next}>
+  <Content />
+</BookNotes>

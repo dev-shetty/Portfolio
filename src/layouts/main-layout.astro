@@ -14,7 +14,7 @@ interface Props {
   ogImage?: string;
   draft?: boolean;
   article?: {
-    publishedTime: string;
+    publishedTime?: string;
     tags: string[];
     series?: string;
   };
@@ -130,10 +130,12 @@ const breadcrumbData = generateBreadcrumbs({
     {
       article && (
         <>
-          <meta
-            property="article:published_time"
-            content={article.publishedTime}
-          />
+          {article.publishedTime && (
+            <meta
+              property="article:published_time"
+              content={article.publishedTime}
+            />
+          )}
           {article.tags?.map((tag) => (
             <meta property="article:tag" content={tag} />
           ))}

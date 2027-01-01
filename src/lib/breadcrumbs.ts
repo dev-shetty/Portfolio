@@ -44,6 +44,24 @@ export const generateBreadcrumbs = ({
     }
   }
 
+  if (currentPath.startsWith("/books")) {
+    items.push({
+      "@type": "ListItem",
+      position: 2,
+      name: "Books",
+      item: "https://deveesh.vercel.app/books",
+    });
+
+    if (isArticle && title) {
+      items.push({
+        "@type": "ListItem",
+        position: 3,
+        name: title.split(" | ")[0],
+        item: `https://deveesh.vercel.app${currentPath}`,
+      });
+    }
+  }
+
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

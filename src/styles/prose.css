@@ -1,0 +1,250 @@
+.prose {
+  --tw-prose-body: #a1a1aa;
+  --tw-prose-headings: #ffffff;
+  --tw-prose-lead: #a1a1aa;
+  --tw-prose-links: #60a5fa;
+  --tw-prose-bold: #ffffff;
+  --tw-prose-counters: #71717a;
+  --tw-prose-bullets: #71717a;
+  --tw-prose-hr: #3f3f46;
+  --tw-prose-quotes: #a1a1aa;
+  --tw-prose-quote-borders: #3f3f46;
+  --tw-prose-captions: #71717a;
+  --tw-prose-code: #a1a1aa;
+  --tw-prose-pre-code: #a1a1aa;
+  --tw-prose-pre-bg: #23262f;
+  --tw-prose-th-borders: #3f3f46;
+  --tw-prose-td-borders: #3f3f46;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: #60a5fa;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.prose a:hover {
+  color: #93c5fd;
+  text-decoration-color: #93c5fd;
+}
+
+.prose a.no-underline,
+.prose a sup {
+  text-decoration: none;
+}
+
+.prose :where(h1, h2, h3, h4) {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+
+.prose :where(h1) {
+  font-size: 2.25rem;
+}
+
+.prose :where(h2) {
+  font-size: 2rem;
+  font-weight: 600;
+  border-bottom: 1px solid #3f3f46;
+  margin-top: 4rem;
+}
+
+.prose :where(h3) {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.prose :where(h4) {
+  font-size: 1.25rem;
+}
+
+
+
+.prose :where(p, ul, ol) {
+  margin-block: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.prose ul {
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.prose ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+}
+
+.prose pre {
+  background-color: #23262f !important;
+  border-radius: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.prose code {
+  background-color: #23262f;
+  color: #EB5757;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.prose pre code {
+  color: #ffffff;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.prose blockquote {
+  font-style: italic;
+  border-left-width: 0.25rem;
+  margin: 1.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.prose blockquote p {
+  margin: 0.75rem 0;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin: 0.5rem 0;
+  padding-left: 0.5rem;
+}
+
+.prose img {
+  border-radius: 0.5rem;
+  box-shadow: 0 0 1.5rem rgba(0, 0, 0, 0.3);
+  border: 1px solid #3f3f46;
+  margin-inline: auto;
+}
+
+.prose .video-frame {
+  aspect-ratio: 16 / 9;
+  margin-block: 2rem;
+}
+
+.prose .video-player {
+  position: relative;
+}
+
+.prose .video-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0.5rem;
+}
+
+.prose .video-player.is-floating {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  width: min(24rem, 60vw);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.5);
+  animation: video-float 400ms ease-in-out;
+}
+
+.prose .video-close {
+  display: none;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--gray-50);
+  background-color: rgba(17, 24, 39, 0.75);
+  cursor: pointer;
+}
+
+.prose .video-close:hover {
+  background-color: var(--gray-900);
+}
+
+.prose .is-floating .video-close {
+  display: grid;
+}
+
+.prose .video-close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@keyframes video-float {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .video-player.is-floating {
+    animation: none;
+  }
+}
+
+.prose li::marker {
+  color: #71717a;
+}
+
+.prose .task-list-item {
+  list-style-type: none;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1.5rem;
+}
+
+.prose :where(th, td) {
+  padding: 0.5rem 1.5rem 0.5rem 0;
+  border-bottom: 1px solid #3f3f46;
+  vertical-align: top;
+}
+
+.prose details {
+  margin: 1.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.prose summary {
+  cursor: pointer;
+  font-size: 1.125rem;
+  margin: 0.5rem 0;
+  padding-left: 0.5rem;
+  list-style-position: outside;
+}
+
+.prose summary::marker {
+  color: #71717a;
+}
+
+.prose details[open] {
+  background-color: #1a1d24;
+  padding: 1rem 1.5rem;
+  padding-top: 0;
+  border-radius: 0.5rem;
+  border-right: 3px solid #3f3f46;
+}
+
+.prose details[open] summary {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}

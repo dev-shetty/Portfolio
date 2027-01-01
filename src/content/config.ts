@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import { books } from "@/lib/books";
 
 export const blogSchema = z.object({
   title: z.string(),
@@ -30,6 +31,18 @@ const blogCollection = defineCollection({
   schema: blogSchema,
 });
 
+const bookNotesCollection = defineCollection({
+  type: "content",
+  schema: z.object({
+    book: z
+      .string()
+      .refine((name) => books.some((book) => book.name === name), {
+        message: "No book with this name in src/data/books.json",
+      }),
+  }),
+});
+
 export const collections = {
   blog: blogCollection,
+  books: bookNotesCollection,
 };

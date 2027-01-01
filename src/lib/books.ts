@@ -68,14 +68,12 @@ export const tagSpineColors: Record<Genre, string> = {
 export interface Book {
   name: string
   author: string
-  thoughts?: string
   isRecommended: boolean
   isRecommendedComments?: string
   willReRead: boolean
   willReReadComments?: string
   status: "reading" | "completed"
   completedYear: number | null
-  notionLink?: string
   tags: Genre[]
 }
 
@@ -88,41 +86,6 @@ export const TOP_READS: Book["name"][] = [
   "The Art of Thinking Clearly",
 ];
 
-const notionLinks: Record<Book["name"], string> = {
-  "Animal Farm":
-    "https://devshetty.notion.site/Animal-Farm-32c5e52c1e198090a6dce278fe1b5196",
-  "Project Hail Mary":
-    "https://devshetty.notion.site/Project-Hail-Mary-37a5e52c1e19807e8d4cf2c5a7dee9d2",
-  "Phantoms in the Brain":
-    "https://devshetty.notion.site/Phantoms-in-the-brain-2d15e52c1e1980b09036dccd9947c48c",
-  "The Flavor Bible":
-    "https://devshetty.notion.site/The-Flavor-Bible-36d5e52c1e19807a8a0ec4d1c7d99632",
-  "Don't Believe Everything You Think":
-    "https://devshetty.notion.site/Don-t-believe-everything-you-think-1a35e52c1e1980678745d20f7dfbe991",
-  "Rich Dad Poor Dad":
-    "https://devshetty.notion.site/Rich-Dad-Poor-Dad-21a5e52c1e1980a889e8e77c8e246fb8",
-  "Attitude Is Everything":
-    "https://devshetty.notion.site/Attitude-is-Everything-21a5e52c1e1980eea754cdd32f05cba4",
-  "Drive":
-    "https://devshetty.notion.site/Drive-21a5e52c1e1980418328df1a89134d1a",
-  "Transform Your Self Talk":
-    "https://devshetty.notion.site/Transform-your-Self-Talk-21a5e52c1e198012b09bf9a77f3aa614",
-  "Rework":
-    "https://devshetty.notion.site/Rework-21a5e52c1e1980bb92a2e2c89ce4028a",
-  "Eat That Frog":
-    "https://devshetty.notion.site/Eat-that-Frog-21a5e52c1e198080a866da32fe7305ed",
-  "Do Epic Shit":
-    "https://devshetty.notion.site/Do-Epic-Shit-21a5e52c1e198088885dcdcb1086f802",
-  "Ikigai":
-    "https://devshetty.notion.site/Ikigai-21a5e52c1e19807791c9cdf3d04978c4",
-  "The Power of Your Subconscious Mind":
-    "https://devshetty.notion.site/The-Power-of-Your-Subconscious-Mind-21a5e52c1e198014b887ea60a667b15f",
-  "Who Moved My Cheese":
-    "https://devshetty.notion.site/Who-Moved-My-Cheese-21a5e52c1e1980c59de9f115f31f0f18",
-  "Start with Why":
-    "https://devshetty.notion.site/Start-with-Why-21a5e52c1e1980c9a1c1e0f5469e1f3c",
-};
-
 const recommendedComments: Record<Book["name"], string> = {
   "Proof: The Uncertain Science of Certainty":
     "Skim read the last few chapters, worth if you're curious about maths origins, and probability.",
@@ -131,10 +94,6 @@ const recommendedComments: Record<Book["name"], string> = {
 export const books: Book[] = (booksFile.books as Book[]).map((book) => ({
   ...book,
   isRecommendedComments: recommendedComments[book.name],
-  ...(notionLinks[book.name] && {
-    thoughts: "Available on Notion",
-    notionLink: notionLinks[book.name],
-  }),
 }));
 
 export const topReads = TOP_READS

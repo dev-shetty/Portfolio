@@ -5,20 +5,17 @@ import { Icon } from "astro-icon/components";
 
 interface Props {
   book: Book;
+  notesSlug?: string;
 }
 
-const { book } = Astro.props;
-
-const hasThoughts = !!book.notionLink;
+const { book, notesSlug } = Astro.props;
 ---
 
 <div class="bg-white/5 p-3 rounded-lg flex flex-col gap-3 min-h-[120px]">
   {
-    hasThoughts ? (
+    notesSlug ? (
       <a
-        href={book.notionLink}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={`/books/${notesSlug}`}
         class="block flex-1"
       >
         <div class="book-content">
@@ -60,38 +57,12 @@ const hasThoughts = !!book.notionLink;
           class={`w-3.5 h-3.5 ${book.willReRead ? "text-blue-400" : "text-gray-600"}`}
         />
       </span>
-      <span title={hasThoughts ? "Notes available" : "No notes available"}>
+      <span title={notesSlug ? "Notes available" : "No notes available"}>
         <Icon
           name={icons.Blog}
-          class={`w-3.5 h-3.5 ${hasThoughts ? "text-green-400" : "text-gray-600"}`}
+          class={`w-3.5 h-3.5 ${notesSlug ? "text-green-400" : "text-gray-600"}`}
         />
       </span>
     </div>}
   </div>
 </div>
-
-<template id="book-content">
-  <h3 class="text-lg font-medium mb-1">{book.name}</h3>
-  <p class="text-gray-400 text-sm">{book.author}</p>
-  {
-    hasThoughts && (
-      <div class="mt-2 text-gray-300 text-sm line-clamp-2 group-hover:text-blue-400 transition-colors">
-        {book.thoughts}
-      </div>
-    )
-  }
-</template>
-
-<script>
-  class BookContent extends HTMLElement {
-    constructor() {
-      super();
-      const template = document.getElementById(
-        "book-content"
-      ) as HTMLTemplateElement;
-      const content = template.content.cloneNode(true);
-      this.appendChild(content);
-    }
-  }
-  customElements.define("book-content", BookContent);
-</script>
